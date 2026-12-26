@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Nokia Snake Remake</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="nokia-phone">
+        <div class="nokia-logo">NOKIA</div>
+        
+        <div class="screen-frame">
+            <div class="screen">
+                <div class="info">
+                    <span class="info-item">SCORE: <span id="score">0</span></span>
+                    <span class="info-item">LVL: <span id="level">1</span></span>
+                    <span class="info-item">HI: <span id="highScore">0</span></span>
+                </div>
+                <canvas id="gameCanvas" width="300" height="300"></canvas>
+                <div class="game-over" id="gameOver">
+                    <h2>GAME OVER</h2>
+                    <p>Score: <span id="finalScore">0</span></p>
+                    <p>Level: <span id="finalLevel">1</span></p>
+                    <button onclick="restartGame()">RESTART</button>
+                </div>
+                <div class="level-up" id="levelUp">
+                    LEVEL <span id="newLevel">2</span>!
+                </div>
+                <div class="pause-overlay" id="pauseOverlay">
+                    PAUSED
+                </div>
+            </div>
+        </div>
+        
+        <div class="dpad-container">
+            <div class="dpad">
+                <button class="dpad-btn dpad-up" ontouchstart="handleTouch(event, 'up')" onclick="changeDirection('up')">▲</button>
+                <button class="dpad-btn dpad-left" ontouchstart="handleTouch(event, 'left')" onclick="changeDirection('left')">◄</button>
+                <div class="dpad-center" onclick="togglePause()">⏸</div>
+                <button class="dpad-btn dpad-right" ontouchstart="handleTouch(event, 'right')" onclick="changeDirection('right')">►</button>
+                <button class="dpad-btn dpad-down" ontouchstart="handleTouch(event, 'down')" onclick="changeDirection('down')">▼</button>
+            </div>
+        </div>
+        
+        <div class="side-buttons">
+            <button class="side-btn pause-btn" onclick="togglePause()" id="pauseBtn">⏸ PAUSE</button>
+            <button class="side-btn" onclick="restartGame()">↻ RESTART</button>
+            <button class="side-btn settings-btn" onclick="openSettings()" title="Настройки">⚙</button>
+        </div>
+    </div>
+    
+    <!-- Модалка настроек -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="handleOverlayClick(event)">
+        <div class="settings-modal" onclick="event.stopPropagation()">
+            <div class="settings-header">
+                <div class="settings-title">⚙ SETTINGS</div>
+                <button class="close-btn" onclick="closeSettings()">✕</button>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-section-title">СКОРОСТЬ</div>
+                <div class="speed-control">
+                    <button class="speed-btn" onclick="decreaseSpeed()" id="speedDownBtn">−</button>
+                    <div class="speed-display">
+                        <span class="speed-value" id="speedValue">3</span>
+                        <span class="speed-label" id="speedLabel">NORMAL</span>
+                        <div class="speed-bar">
+                            <div class="speed-bar-segment" data-seg="1"></div>
+                            <div class="speed-bar-segment" data-seg="2"></div>
+                            <div class="speed-bar-segment" data-seg="3"></div>
+                            <div class="speed-bar-segment" data-seg="4"></div>
+                            <div class="speed-bar-segment" data-seg="5"></div>
+                        </div>
+                    </div>
+                    <button class="speed-btn" onclick="increaseSpeed()" id="speedUpBtn">+</button>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-section-title">УРОН</div>
+                <div class="toggle-row">
+                    <div class="toggle-info">
+                        <div class="toggle-label">СТЕНЫ</div>
+                        <div class="toggle-desc">Урон при столкновении с краями</div>
+                    </div>
+                    <div class="toggle-switch active" id="wallsSwitch" onclick="toggleWalls()">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <div class="toggle-status" id="wallsStatus">ON</div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-section-title">УРОВНИ</div>
+                <div class="toggle-row">
+                    <div class="toggle-info">
+                        <div class="toggle-label">РАСШИРЕННЫЙ РЕЖИМ</div>
+                        <div class="toggle-desc">Выбор стартового уровня (1-10)</div>
+                    </div>
+                    <div class="toggle-switch" id="advancedSwitch" onclick="toggleAdvanced()">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <div class="toggle-status" id="advancedStatus">OFF</div>
+                </div>
+                
+                <div class="level-selector" id="levelSelector">
+                    <div class="level-selector-label">ВЫБЕРИТЕ СТАРТОВЫЙ УРОВЕНЬ</div>
+                    <div class="level-grid" id="levelGrid"></div>
+                    <div class="level-info" id="levelInfo">Уровень 1 — стандартный старт</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
