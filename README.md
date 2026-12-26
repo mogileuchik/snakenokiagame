@@ -2,10 +2,10 @@
 
 Классическая игра "Змейка" в стиле ретро-телефонов Nokia, адаптированная для современных смартфонов и десктопов. Написана на чистом HTML, CSS и Vanilla JavaScript.
 
-
+<div align="center">
 <img width="452" height="836" alt="image" src="https://github.com/user-attachments/assets/62b3af83-76fb-49b8-8259-9d4270f6bdb6" />
 
-🎮 **[Играть онлайн (GitHub Pages)](https://mogileuchik.github.io/snakenokiagame/)** *(замените ссылку после публикации)*
+🎮 **[Играть онлайн (GitHub Pages)](https://mogileuchik.github.io/snakenokiagame/)
 
 ## ✨ Особенности
 - 📱 **Полная адаптивность:** Идеально работает на смартфонах (сенсорное управление свайпами и D-Pad) и ПК (клавиатура).
